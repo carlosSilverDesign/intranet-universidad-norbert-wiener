@@ -167,6 +167,7 @@
   letter-spacing: 0.5px;
 }
 
+/* --- SELECTS Y MENÚS DESPLEGABLES PERSONALIZADOS --- */
 .filter-select-wrapper {
   position: relative;
   display: flex;
@@ -174,6 +175,24 @@
   width: 100%;
 }
 
+.filter-select-wrapper.is-open {
+  z-index: 100;
+}
+
+.filter-select-wrapper select.custom-select-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Fallback y personalización de select nativo */
 .filter-select {
   width: 100%;
   height: 42px;
@@ -200,11 +219,212 @@
   box-shadow: 0 0 0 3px rgba(7, 200, 204, 0.15);
 }
 
+.filter-select option {
+  padding: 8px 12px;
+  font-size: 13.5px;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Disparador visible del select personalizado */
+.custom-select-trigger {
+  width: 100%;
+  height: 42px;
+  padding: 0 34px 0 14px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  color: #1E293B;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.custom-select-trigger:hover {
+  border-color: #07C8CC;
+}
+
+.custom-select-trigger:focus,
+.filter-select-wrapper.is-open .custom-select-trigger {
+  border-color: #07C8CC;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(7, 200, 204, 0.18);
+  background-color: #FFFFFF;
+}
+
+.custom-select-value {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Icono chevron con rotación dinámica */
 .filter-select-icon {
   position: absolute;
   right: 12px;
   pointer-events: none;
   color: #64748B;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+  transform-origin: center center;
+}
+
+.filter-select-wrapper:hover .filter-select-icon {
+  color: #07C8CC;
+}
+
+.filter-select-wrapper.is-open .filter-select-icon,
+.filter-select-wrapper:focus-within .filter-select-icon {
+  transform: rotate(180deg);
+  color: #07C8CC;
+}
+
+/* Menú desplegable personalizado con micro-animación y scrollbar delgado */
+.custom-select-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 150;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.custom-select-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-select-menu::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+
+.filter-select-wrapper.is-open .custom-select-menu {
+  display: block;
+  animation: selectMenuFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes selectMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.filter-select-wrapper.dropup .custom-select-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+  box-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.15), 0 -4px 6px -2px rgba(0, 0, 0, 0.05);
+  animation: selectDropupFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes selectDropupFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Opciones del menú desplegable */
+.custom-select-option {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: 'Roboto', sans-serif;
+  color: #334155;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  user-select: none;
+  min-width: 0;
+}
+
+.custom-select-option > span:first-child {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  flex: 1;
+  min-width: 0;
+}
+
+.custom-select-option:hover {
+  background-color: #F1F5F9;
+  color: #07C8CC;
+}
+
+.custom-select-option.is-selected {
+  background-color: #E6F3F4;
+  color: #0F848F;
+  font-weight: 600;
+}
+
+.custom-select-option .option-check-icon {
+  width: 14px;
+  height: 14px;
+  color: #0F848F;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.custom-select-option.is-selected .option-check-icon {
+  opacity: 1;
+}
+
+/* Soporte experimental para select nativo con ::picker(select) */
+@supports (appearance: base-select) or selector(::picker(select)) {
+  .filter-select::picker(select) {
+    appearance: base-select;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    background-color: #FFFFFF;
+    padding: 4px;
+  }
+  .filter-select option:hover,
+  .filter-select option:focus {
+    background-color: #F1F5F9;
+    color: #07C8CC;
+  }
+  .filter-select option:checked {
+    background-color: #E6F3F4;
+    color: #0F848F;
+    font-weight: 600;
+  }
 }
 
 /* Botón de Buscar dentro de los filtros */
