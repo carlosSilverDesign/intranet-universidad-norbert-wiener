@@ -1633,6 +1633,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     attachTableActionEvents();
+    if (window.updateStickyTableHeader) {
+      window.updateStickyTableHeader();
+    }
   }
 
   filterPills.forEach(pill => {
@@ -3785,12 +3788,87 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 4200);
   }
 
+  // ==========================================
+  // CABECERA STICKY PARA ASISTENCIA-TABLE CON SOPORTE HORIZONTAL (DESKTOP & MOBILE)
+  // ==========================================
+  function initStickyTableHeader() {
+    const table = document.querySelector('.asistencia-table');
+    const card = document.querySelector('.asistencia-table-card');
+    const responsive = document.querySelector('.asistencia-table-responsive');
+    if (!table || !card || !responsive) return;
+    const thead = table.querySelector('thead');
+    if (!thead) return;
+
+    const topSearchBar = document.getElementById('topSearchBar') || document.querySelector('.top-search-bar');
+    const STICKY_MARGIN = 10; // Margen en px entre el navbar fijo y la cabecera fija de la tabla
+
+    const getStickyTop = () => {
+      const navHeight = topSearchBar ? topSearchBar.offsetHeight : 64;
+      return navHeight + STICKY_MARGIN;
+    };
+
+    let ticking = false;
+
+    function update() {
+      const stickyTop = getStickyTop();
+      const cardRect = card.getBoundingClientRect();
+      const tableRect = table.getBoundingClientRect();
+      const theadHeight = thead.offsetHeight;
+      const tableBottom = tableRect.bottom;
+      const cardBottom = cardRect.bottom;
+
+      // Si la cabecera de la tabla ha superado stickyTop y todavía es visible dentro de la tarjeta
+      if (tableRect.top < stickyTop && tableBottom > stickyTop + theadHeight) {
+        const offset = stickyTop - tableRect.top;
+        table.style.setProperty('--thead-sticky-offset', `${offset}px`);
+        responsive.style.clipPath = `inset(${offset}px 0 0 0 round 11px 11px 0 0)`;
+        thead.classList.add('is-sticky');
+      } else if (tableBottom <= stickyTop + theadHeight && cardBottom > stickyTop && tableRect.top < stickyTop) {
+        // En el límite inferior de la tabla, se fija al fondo para salir naturalmente hacia arriba con el scroll
+        const maxOffset = table.offsetHeight - theadHeight;
+        table.style.setProperty('--thead-sticky-offset', `${maxOffset}px`);
+        responsive.style.clipPath = `inset(${maxOffset}px 0 0 0 round 11px 11px 0 0)`;
+        thead.classList.add('is-sticky');
+      } else {
+        // Posición normal antes del scroll o si ya salió totalmente de la pantalla
+        table.style.removeProperty('--thead-sticky-offset');
+        responsive.style.clipPath = '';
+        thead.classList.remove('is-sticky');
+      }
+      ticking = false;
+    }
+
+    function onScrollOrResize() {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => {
+        onScrollOrResize();
+      });
+      ro.observe(table);
+      ro.observe(card);
+    }
+
+    window.updateStickyTableHeader = update;
+    update();
+  }
+
   // Exposición de funciones para máxima compatibilidad e invocación directa
   window.openRectificacionModal = openRectificacionModal;
   window.openReprogramacionModal = openReprogramacionModal;
   window.openRegularizacionModal = openRectificacionModal;
   window.openVistaSolicitudModal = openVistaSolicitudModal;
   window.renderAsistenciaTable = renderTable;
+
+  // Inicializar cabecera sticky
+  initStickyTableHeader();
 
   // Inicializar tabla y detectar modo vía URL si viene desde Admin
   const urlParams = new URLSearchParams(window.location.search);
