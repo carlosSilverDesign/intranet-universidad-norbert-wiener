@@ -253,9 +253,54 @@
 /* --- TAPBAR / TABS (.program-tabs-section) --- */
 .program-tabs-section {
   display: flex;
+  align-items: center;
   justify-content: center;
+  position: relative;
   width: 100%;
   margin: 0;
+}
+
+.program-tabs-actions {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.btn-download-eval {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  color: #0F848F;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.btn-download-eval:hover {
+  background-color: #0F848F;
+  border-color: #0F848F;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 132, 143, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-download-eval:active {
+  transform: translateY(0);
+}
+
+.btn-download-eval svg {
+  stroke: currentColor;
+  flex-shrink: 0;
 }
 
 .program-tabs-container {
@@ -540,6 +585,18 @@
 
 /* --- RESPONSIVIDAD --- */
 @media (max-width: 768px) {
+  .program-tabs-section {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .program-tabs-actions {
+    position: static;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+  }
+
   .program-header-flex {
     flex-direction: column;
     align-items: flex-start;

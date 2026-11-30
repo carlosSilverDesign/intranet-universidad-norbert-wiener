@@ -4,7 +4,15 @@
    Basado en la maqueta de documentos.html del perfil alumno
    ========================================================================== */
 
-/* --- CONTENEDOR PRINCIPAL --- */
+/* --- CONTENEDOR PRINCIPAL Y LAYOUT FLEX --- */
+.main-content-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
+  box-sizing: border-box;
+}
+
 .main-content {
   width: 100%;
   max-width: 1082px;
@@ -12,6 +20,8 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  flex: 1 0 auto;
+  gap: 20px;
 }
 
 /* --- CABECERA DE SECCIÓN (PAGE HEADER FLEX) --- */
@@ -290,4 +300,28 @@
   .document-name {
     font-size: 13px;
   }
+}
+
+
+/* --- FOOTER GENERAL (STICKY BOTTOM) --- */
+.main-footer {
+  background-color: #FFFFFF;
+  padding: 20px 24px;
+  border-top: 1px solid #E2E8F0;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.02);
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-footer p {
+  font-size: 13.5px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.6;
 }

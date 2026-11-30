@@ -227,3 +227,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Render inicial
   renderTabla('parcial');
 });
+
+  const btnDescargarEvaluacion = document.getElementById('btnDescargarEvaluacion');
+  if (btnDescargarEvaluacion) {
+    btnDescargarEvaluacion.addEventListener('click', () => {
+      console.log('Descargando rol de evaluaciones programadas...');
+    });
+  }

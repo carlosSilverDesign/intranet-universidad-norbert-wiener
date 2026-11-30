@@ -891,6 +891,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /**
    * DESCARGAR EXCEL SIMULADO
    */
+  const btnTemplate = document.getElementById('btnDescargarPlantilla');
+  if (btnTemplate) {
+    btnTemplate.addEventListener('click', () => {
+      showToast('Descargando plantilla de notas en Excel...');
+    });
+  }
+
   if (btnExportExcel) {
     btnExportExcel.addEventListener('click', () => {
       showToast('Generando reporte en Excel de la sección AD2N4...');
