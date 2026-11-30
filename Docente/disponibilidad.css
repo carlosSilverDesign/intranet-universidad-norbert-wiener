@@ -1,0 +1,2135 @@
+/* ==========================================================================
+   DISPONIBILIDAD DOCENTE - DESIGN SYSTEM STYLES
+   Universidad Norbert Wiener
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LAYOUT Y CABECERA DE PÁGINA
+   -------------------------------------------------------------------------- */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.main-content-layout {
+  padding: 24px 32px 95px 32px;
+  max-width: 1200px;
+  margin-left: 240px;
+  margin-right: auto;
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+}
+
+.disp-step-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.disp-page-header {
+  margin-bottom: 24px;
+}
+
+.disp-header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.disp-header-icon-box {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.disp-header-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.disp-page-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.2;
+}
+
+.disp-page-subtitle {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  color: #5B6E80;
+  margin: 0;
+}
+
+.disp-header-divider {
+  height: 1px;
+  background-color: #DCE3EA;
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   2. STEPPER SUPERIOR (CARDS 1 Y 2)
+   -------------------------------------------------------------------------- */
+.disp-stepper-section {
+  margin-bottom: 1.5rem;
+}
+
+.disp-stepper-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.disp-step-card {
+  flex: 0 1 240px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #C6CFD7;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.disp-step-card:hover {
+  border-color: #0F848F;
+  box-shadow: 0 3px 8px rgba(15, 132, 143, 0.08);
+  transform: translateY(-1px);
+}
+
+.disp-step-card.active {
+  border-color: #0F848F;
+  box-shadow: 0 0 0 1px #0F848F, 0 4px 12px rgba(15, 132, 143, 0.12);
+}
+
+.disp-step-card.completed {
+  border-color: #C6CFD7;
+}
+
+.disp-step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F4F6F8;
+  color: #5B6E80;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.disp-step-card.active .disp-step-badge {
+  background-color: #0F848F;
+  color: #FFFFFF;
+}
+
+.disp-step-card.completed .disp-step-badge {
+  background-color: #0F848F;
+  color: #FFFFFF;
+}
+
+.disp-step-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.disp-step-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.2;
+}
+
+.disp-step-count {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  color: #5B6E80;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. BARRA DE CONTROLES (PERIODO, CLONAR, BADGE DE CAMBIOS)
+   -------------------------------------------------------------------------- */
+.disp-controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.disp-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Select personalizado de Periodo */
+.disp-custom-select-container {
+  position: relative;
+  display: inline-block;
+  min-width: 175px;
+}
+
+.disp-custom-select-trigger {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.disp-custom-select-trigger:hover {
+  border-color: #0F848F;
+}
+
+.disp-custom-select-container.open .disp-custom-select-trigger {
+  border-color: #0F848F;
+  box-shadow: 0 0 0 3px rgba(15, 132, 143, 0.15);
+}
+
+.disp-custom-select-label {
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.disp-custom-select-chevron {
+  width: 16px;
+  height: 16px;
+  color: #5B6E80;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.disp-custom-select-container.open .disp-custom-select-chevron {
+  transform: rotate(180deg);
+  color: #0F848F;
+}
+
+.disp-custom-select-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  background-color: #FFFFFF !important;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+  list-style: none;
+  padding: 6px;
+  margin: 0;
+  z-index: 150;
+  display: none;
+  animation: dispDropdownFade 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.disp-custom-select-container.open .disp-custom-select-menu {
+  display: block;
+}
+
+@keyframes dispDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.disp-custom-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  color: #334155;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.disp-custom-select-item:hover {
+  background-color: #F1F5F9;
+  color: #0F848F;
+}
+
+.disp-custom-select-item.selected {
+  background-color: #E6F4F5;
+  color: #0F848F;
+  font-weight: 600;
+}
+
+.disp-custom-select-check {
+  width: 16px;
+  height: 16px;
+  stroke: #0F848F;
+  display: none;
+  flex-shrink: 0;
+}
+
+.disp-custom-select-item.selected .disp-custom-select-check {
+  display: block;
+}
+
+/* Fallback wrappers si quedara alguno */
+.disp-select-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.disp-period-select {
+  display: none;
+}
+
+.btn-clonar-horas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #222222;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-clonar-horas:hover {
+  background-color: #000000;
+  transform: translateY(-1px);
+}
+
+.disp-unsaved-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #D97706; /* Ámbar warning */
+  background-color: #FFFBEB;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #FDE68A;
+}
+
+.disp-unsaved-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #F59E0B;
+}
+
+/* --------------------------------------------------------------------------
+   4. NOTA INFORMATIVA DE ACCIÓN
+   -------------------------------------------------------------------------- */
+.disp-info-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+  color: #5B6E80;
+  font-size: 14px;
+}
+
+.disp-info-icon {
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. MATRIZ / TABLA INTERACTIVA DE HORARIOS (PASO 1)
+   -------------------------------------------------------------------------- */
+.disp-table-wrapper {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+.disp-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+  table-layout: fixed;
+  font-family: 'Roboto', sans-serif;
+  user-select: none;
+}
+
+.disp-schedule-table th,
+.disp-schedule-table td {
+  border: 1px solid #DCE3EA;
+  text-align: center;
+  padding: 0;
+  font-size: 13px;
+}
+
+.disp-schedule-table th.col-horario {
+  width: 120px;
+  padding: 12px 10px;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  color: #222222;
+  background-color: #FFFFFF;
+}
+
+.disp-schedule-table th.col-day {
+  padding: 10px 8px;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.disp-schedule-table th.col-day:hover {
+  background-color: #F4F6F8;
+}
+
+.day-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.day-name {
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.day-badge {
+  display: none;
+  background-color: #0F848F;
+  color: #FFFFFF;
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 2px 7px;
+  min-width: 20px;
+}
+
+.day-badge.visible {
+  display: inline-block;
+}
+
+/* Filas divisorias de turnos */
+.shift-divider-row td {
+  background-color: #EDF1F5;
+  color: #405060;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  text-align: center;
+  border-top: 1.5px solid #CBD5E1;
+  border-bottom: 1.5px solid #CBD5E1;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 992px) {
+  .shift-divider-row td {
+    text-align: left;
+    padding-left: 20px;
+  }
+}
+
+/* Columna de etiquetas horarias */
+.time-slot-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #5B6E80;
+  background-color: #FFFFFF;
+  padding: 10px 8px;
+  white-space: nowrap;
+}
+
+/* Celdas interactivas de horario */
+.schedule-cell {
+  height: 42px;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+.schedule-cell:hover {
+  background-color: #F8FAFB;
+}
+
+/* Celda seleccionada (Horas marcadas) */
+.schedule-cell.selected {
+  background-color: #E6F4F5 !important;
+}
+
+.schedule-cell-check {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #0F848F;
+  color: #FFFFFF;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.schedule-cell.selected .schedule-cell-check {
+  display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   6. SELECCIÓN DE CURSOS (PASO 2)
+   -------------------------------------------------------------------------- */
+/* Banner de Conocimientos */
+.disp-knowledge-card {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 1.5rem;
+}
+
+.disp-knowledge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.disp-knowledge-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #222222;
+  margin: 0;
+}
+
+.btn-knowledge-request {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #222222;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-knowledge-request:hover {
+  border-color: #0F848F;
+  color: #0F848F;
+  background-color: #F4FBFB;
+}
+
+.disp-knowledge-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.knowledge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #E6F4F5;
+  color: #0F848F;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 1px solid #C2E7EA;
+}
+
+.disp-knowledge-footer-text {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  color: #5B6E80;
+  margin: 0;
+}
+
+/* Barra de Filtros de Cursos */
+.disp-courses-filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.disp-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+}
+
+.disp-search-box svg {
+  position: absolute;
+  left: 14px;
+  pointer-events: none;
+}
+
+.disp-search-input {
+  width: 100%;
+  padding: 10px 16px 10px 42px;
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #222222;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.disp-search-input:focus {
+  border-color: #0F848F;
+  box-shadow: 0 0 0 3px rgba(15, 132, 143, 0.15);
+}
+
+/* Filtros de Nivel Académico (Pregrado, Posgrado, Segundas Especialidades) */
+.disp-level-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.disp-filter-pill {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  color: #334155;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.disp-filter-pill:hover {
+  border-color: #0F848F;
+  color: #0F848F;
+  background-color: #F8FAFC;
+}
+
+.disp-filter-pill.active {
+  background-color: #0F848F;
+  border-color: #0F848F;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(15, 132, 143, 0.2);
+}
+
+/* Acordeones de Programas Académicos */
+.disp-programs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.disp-accordion {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.disp-accordion.active {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.disp-accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  cursor: pointer;
+  user-select: none;
+  background-color: #FFFFFF;
+  transition: background-color 0.2s ease;
+}
+
+.disp-accordion-header:hover {
+  background-color: #FAFAFC;
+}
+
+.disp-accordion-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.disp-accordion-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.disp-program-name {
+  font-family: 'Lato', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #222222;
+  margin: 0;
+}
+
+.disp-program-tag {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #5B6E80;
+}
+
+.disp-program-selected-tag {
+  background-color: #0F848F;
+  color: #FFFFFF;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.disp-program-desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  color: #5B6E80;
+  margin: 0;
+}
+
+.disp-accordion-chevron {
+  width: 20px;
+  height: 20px;
+  color: #5B6E80;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.disp-accordion.active .disp-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.disp-accordion-body {
+  display: none;
+  padding: 0 24px 24px 24px;
+  border-top: 1px solid #EBEFF2;
+}
+
+.disp-accordion.active .disp-accordion-body {
+  display: block;
+}
+
+.disp-program-action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 16px 0;
+}
+
+.disp-program-counter {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5B6E80;
+}
+
+.btn-select-all {
+  background: none;
+  border: none;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0F848F;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.btn-select-all:hover {
+  text-decoration: underline;
+  color: #0b6770;
+}
+
+/* Grilla de Cursos en 2 Columnas */
+.disp-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+@media (max-width: 768px) {
+  .disp-courses-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.course-item-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.course-item-card:hover {
+  background-color: #F8FAFC;
+}
+
+.disp-course-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 4px;
+  border: 1.5px solid #94A3B8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.course-item-card.checked .disp-course-checkbox {
+  background-color: #0F848F;
+  border-color: #0F848F;
+}
+
+.disp-course-checkbox svg {
+  display: none;
+  width: 12px;
+  height: 12px;
+  stroke: #FFFFFF;
+}
+
+.course-item-card.checked .disp-course-checkbox svg {
+  display: block;
+}
+
+.disp-course-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.disp-course-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.3;
+}
+
+.disp-course-meta {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  color: #5B6E80;
+}
+
+/* --------------------------------------------------------------------------
+   7. PANTALLA DE ÉXITO (PASO 3)
+   -------------------------------------------------------------------------- */
+.disp-success-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 0.5rem;
+}
+
+.disp-success-hero-card {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 8px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+@media (max-width: 860px) {
+  .disp-success-hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.disp-success-hero-left {
+  max-width: 580px;
+}
+
+.disp-success-check-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #E6F4F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.disp-success-meta {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F848F;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.disp-success-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #222222;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.disp-success-desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  color: #5B6E80;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.disp-success-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-success-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background-color: #0F848F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-success-primary:hover {
+  background-color: #0b6770;
+  transform: translateY(-1px);
+}
+
+.btn-success-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  background-color: #F4F6F8;
+  color: #222222;
+  border: 1px solid #C6CFD7;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-success-secondary:hover {
+  background-color: #E2E8F0;
+  border-color: #94A3B8;
+}
+
+.disp-clock-illustration {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card de Métricas en 3 Columnas */
+.disp-success-metrics-card {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 8px;
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 2fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+@media (max-width: 768px) {
+  .disp-success-metrics-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .disp-metric-divider {
+    display: none;
+  }
+}
+
+.disp-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.disp-metric-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  color: #5B6E80;
+}
+
+.disp-metric-value {
+  font-family: 'Lato', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.disp-metric-days-text {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+  line-height: 1.4;
+}
+
+.disp-metric-divider {
+  width: 1px;
+  height: 44px;
+  background-color: #DCE3EA;
+}
+
+/* Grid Inferior: ¿Qué sigue? y Cursos Registrados */
+.disp-success-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 860px) {
+  .disp-success-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.disp-timeline-card,
+.disp-registered-courses-card {
+  background-color: #FFFFFF;
+  border: 1px solid #C6CFD7;
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+
+.disp-card-heading {
+  font-family: 'Lato', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #222222;
+  margin-bottom: 20px;
+}
+
+/* Stepper Vertical */
+.disp-stepper-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+.disp-timeline-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+}
+
+.disp-timeline-indicator {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.disp-timeline-step.completed .disp-timeline-indicator {
+  background-color: #0F848F;
+  color: #FFFFFF;
+}
+
+.disp-timeline-step.in-progress .disp-timeline-indicator {
+  background-color: #FFFFFF;
+  border: 2px solid #0F848F;
+  color: #0F848F;
+}
+
+.disp-timeline-step.pending .disp-timeline-indicator {
+  background-color: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  color: #94A3B8;
+}
+
+.disp-timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.disp-timeline-step-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.disp-timeline-step-desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  color: #5B6E80;
+  margin: 0;
+}
+
+/* Chips de Cursos Registrados */
+.disp-registered-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.registered-course-pill {
+  background-color: #E6F4F5;
+  color: #0F848F;
+  border: 1px solid #C2E7EA;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.registered-more-pill {
+  background-color: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.registered-more-pill:hover {
+  background-color: #E2E8F0;
+}
+
+/* --------------------------------------------------------------------------
+   8. BARRA FLOTANTE FIJA INFERIOR (FLOATING SUMMARY BAR)
+   -------------------------------------------------------------------------- */
+.disp-floating-bar {
+  position: fixed;
+  bottom: 0;
+  left: 240px;
+  right: 0;
+  background-color: #FFFFFF;
+  border-top: 1px solid #CBD5E1;
+  box-shadow: 0px -4px 12px 0px rgba(0, 0, 0, 0.08);
+  z-index: 98;
+  padding: 14px 32px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 992px) {
+  .disp-floating-bar {
+    left: 0;
+  }
+}
+
+.disp-bar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.disp-bar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.disp-bar-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.disp-bar-metrics-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.disp-bar-hours {
+  font-family: 'Lato', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #0F848F;
+}
+
+.disp-bar-subtext {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #5B6E80;
+}
+
+.disp-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.disp-bar-step1-actions,
+.disp-bar-step2-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-disp-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0F848F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-disp-primary:hover {
+  background-color: #0b6770;
+  transform: translateY(-1px);
+}
+
+.btn-disp-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #F8FAFC;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-disp-secondary:hover {
+  background-color: #EDF2F7;
+  border-color: #94A3B8;
+}
+
+/* --------------------------------------------------------------------------
+   9. MODALES (CLONAR, CONOCIMIENTOS, CONFIRMACIÓN)
+   -------------------------------------------------------------------------- */
+.disp-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.disp-modal-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.disp-modal-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.disp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.disp-modal-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #222222;
+  margin: 0;
+}
+
+.disp-modal-close {
+  background: none;
+  border: none;
+  color: #64748B;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.disp-modal-close:hover {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+.disp-modal-body {
+  padding: 24px;
+}
+
+.disp-modal-desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #5B6E80;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.disp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.disp-form-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.disp-form-select,
+.disp-form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #1E293B;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.disp-form-select:focus,
+.disp-form-input:focus {
+  border-color: #0F848F;
+  box-shadow: 0 0 0 3px rgba(15, 132, 143, 0.15);
+}
+
+.disp-checkbox-row {
+  margin-top: 12px;
+}
+
+.disp-custom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.disp-custom-checkbox input {
+  display: none;
+}
+
+.disp-check-box {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #94A3B8;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  background-color: #FFFFFF;
+}
+
+.disp-custom-checkbox input:checked + .disp-check-box {
+  background-color: #0F848F;
+  border-color: #0F848F;
+}
+
+.disp-check-box svg {
+  display: none;
+  width: 12px;
+  height: 12px;
+  stroke: #FFFFFF;
+}
+
+.disp-custom-checkbox input:checked + .disp-check-box svg {
+  display: block;
+}
+
+.disp-check-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.disp-sugerencias-box {
+  margin-top: 14px;
+}
+
+.disp-sugerencias-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748B;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.disp-sugerencias-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-sug-chip {
+  background-color: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-sug-chip:hover {
+  background-color: #E2E8F0;
+  border-color: #94A3B8;
+}
+
+/* Modal de Confirmación Simple */
+.disp-simple-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.disp-summary-box {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.disp-summary-box-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color: #64748B;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.disp-summary-box-val {
+  font-family: 'Lato', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F848F;
+}
+
+.disp-summary-box-sub {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.disp-summary-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  color: #64748B;
+  line-height: 1.4;
+}
+
+.disp-summary-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.disp-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  background-color: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+}
+
+.btn-disp-modal-cancel {
+  background: none;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-disp-modal-cancel:hover {
+  background-color: #EDF2F7;
+}
+
+.btn-disp-modal-confirm {
+  background-color: #0F848F;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-disp-modal-confirm:hover {
+  background-color: #0b6770;
+}
+
+.btn-disp-modal-danger {
+  background-color: #DC2626;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-disp-modal-danger:hover {
+  background-color: #B91C1C;
+}
+
+/* --------------------------------------------------------------------------
+   10. TOAST DE NOTIFICACIÓN FLOTANTE
+   -------------------------------------------------------------------------- */
+.disp-toast {
+  position: fixed;
+  bottom: 90px;
+  right: 32px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  padding: 14px 22px;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1100;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.disp-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.disp-toast-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #22C55E; /* Verde éxito */
+  flex-shrink: 0;
+}
+
+.disp-toast-text {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   11. ESPACIADO DEL FOOTER GENERAL
+   -------------------------------------------------------------------------- */
+.main-footer {
+  margin-top: 24px !important;
+  margin-bottom: 0 !important;
+  background-color: #ffffff;
+  padding: 20px 24px;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.02);
+}
+
+/* --------------------------------------------------------------------------
+   12. OPTIMIZACIÓN RESPONSIVA Y MÓVIL (MOBILE FIRST ADJUSTMENTS)
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .main-content-layout {
+    margin-left: 0 !important;
+    padding: 16px 14px 125px 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  .disp-floating-bar {
+    left: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content-layout {
+    padding: 14px 14px 130px 14px !important;
+  }
+
+  .disp-page-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .disp-page-title {
+    font-size: 20px;
+  }
+
+  .disp-page-subtitle {
+    font-size: 13.5px;
+  }
+
+  .disp-header-icon-box {
+    width: 44px;
+    height: 44px;
+  }
+
+  .disp-header-icon-box svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Knowledge box */
+  .disp-knowledge-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn-falta-conocimiento {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Buscador y filtro en Step 2 */
+  .disp-search-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .btn-filter-selected {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Cursos grid dentro de acordiones */
+  .disp-courses-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Pantalla de éxito en móvil */
+  .disp-success-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .disp-success-stat-item {
+    border-right: none !important;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 12px;
+  }
+
+  .disp-success-stat-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .disp-success-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .disp-main-content {
+    padding: 12px 12px 135px 12px !important;
+  }
+
+  /* Barra Flotante Fija en Móvil: Diseño Apilado 2 Filas */
+  .disp-floating-bar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px 12px 12px !important;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12) !important;
+    border-top: 1px solid #CBD5E1 !important;
+    background-color: #FFFFFF !important;
+    z-index: 98 !important;
+  }
+
+  .disp-bar-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+
+  .disp-bar-left {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+
+  .disp-bar-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    white-space: nowrap !important;
+  }
+
+  .disp-bar-metrics-row {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 6px !important;
+  }
+
+  .disp-bar-hours {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: #0F848F !important;
+  }
+
+  .disp-bar-subtext {
+    font-size: 12px !important;
+    color: #5B6E80 !important;
+    white-space: nowrap !important;
+  }
+
+  .disp-bar-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-bar-step1-actions,
+  .disp-bar-step2-actions {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 8px !important;
+    display: flex !important;
+  }
+
+  .disp-bar-step1-actions[style*="display: none"],
+  .disp-bar-step2-actions[style*="display: none"],
+  .disp-bar-step1-actions.hidden,
+  .disp-bar-step2-actions.hidden {
+    display: none !important;
+  }
+
+  /* Botones Paso 1 en móvil: 50% y 50% con altura táctil cómoda */
+  .disp-bar-step1-actions .btn-disp-secondary,
+  .disp-bar-step1-actions .btn-disp-primary {
+    flex: 1 1 0 !important;
+    width: 50% !important;
+    max-width: 50% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    padding: 0 8px !important;
+    font-size: 13.5px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Botones Paso 2 en móvil: Atrás 35%, Guardar 65% */
+  .disp-bar-step2-actions .btn-disp-secondary {
+    flex: 0 0 35% !important;
+    width: 35% !important;
+    max-width: 35% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    padding: 0 8px !important;
+    font-size: 13.5px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-bar-step2-actions .btn-disp-primary {
+    flex: 1 1 0 !important;
+    width: 65% !important;
+    max-width: 65% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    padding: 0 8px !important;
+    font-size: 12.5px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-bar-step2-actions .btn-disp-primary svg {
+    display: none; /* Oculta icono para que el texto nunca se trunque en pantallas muy estrechas */
+  }
+
+  /* Stepper Cards en móvil compactos */
+  .disp-stepper-cards {
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-step-card {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    padding: 10px 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-step-badge {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 13px !important;
+  }
+
+  .disp-step-title {
+    font-size: 13.5px !important;
+  }
+
+  .disp-step-count {
+    font-size: 12px !important;
+  }
+
+  /* Controles bar en móvil */
+  .disp-controls-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-controls-left {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-custom-select-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-custom-select-trigger {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: space-between !important;
+  }
+
+  .btn-clonar-horas {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+  }
+
+  .disp-info-note {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Paso 2: Barra de filtro y búsqueda en móvil */
+  .disp-courses-filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-search-box {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-search-input {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-level-filters {
+    width: 100% !important;
+    display: flex !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 4px !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-filter-pill {
+    flex: 1 1 auto !important;
+    text-align: center !important;
+    padding: 7px 12px !important;
+    font-size: 12.5px !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-knowledge-card {
+    padding: 16px 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .disp-knowledge-top {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .btn-knowledge-request {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .disp-accordion-header {
+    padding: 14px 16px !important;
+  }
+
+  .disp-accordion-body {
+    padding: 0 16px 16px 16px !important;
+  }
+
+  .main-footer {
+    margin-top: 1rem !important;
+    margin-bottom: 0.5rem !important;
+    padding: 12px 14px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Modal de confirmación y otros en móvil */
+  .disp-modal-card {
+    width: 92% !important;
+    max-width: 440px !important;
+    margin: 16px auto !important;
+    padding: 0 !important;
+  }
+
+  .disp-modal-body {
+    padding: 16px 18px !important;
+  }
+
+  .disp-modal-header {
+    padding: 14px 18px !important;
+  }
+
+  .disp-modal-footer {
+    padding: 12px 18px !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+  }
+
+  .disp-modal-footer button {
+    flex: 1 !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .disp-simple-summary-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .disp-toast {
+    bottom: 120px !important;
+    left: 16px !important;
+    right: 16px !important;
+    justify-content: center !important;
+  }
+}
