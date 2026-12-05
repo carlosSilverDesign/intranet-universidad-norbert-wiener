@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <defs>
+    <style>
+      .st0 { fill: #fff; }
+      .st1 { fill: #00c9ce; }
+      .st2 { fill: #02669e; }
+    </style>
+  </defs>
+  <circle class="st1" cx="36" cy="36" r="35.81"/>
+  <circle class="st2" cx="43.5" cy="40.5" r="14.2"/>
+  <!-- Birrete académico + medalla de beca -->
+  <path class="st0" d="M36 17.5L13.5 27.6c-.9.4-.9 1.7 0 2.1l8.5 3.8v10.2c0 1.1.6 2.1 1.6 2.6 3.7 2 8.1 3.1 12.4 3.1s8.7-1.1 12.4-3.1c1-.5 1.6-1.5 1.6-2.6V33.5l4.2-1.9v11.1c0 .9.7 1.6 1.6 1.6s1.6-.7 1.6-1.6V29.9l1.1-.5c.9-.4.9-1.7 0-2.1L36 17.5zm10.8 25.4c-3.1 1.6-6.9 2.5-10.8 2.5s-7.7-.9-10.8-2.5v-8l9.8 4.4c.6.3 1.4.3 2 0l9.8-4.4v8zM36 35.8l-16.8-7.5L36 20.8l16.8 7.5L36 35.8z"/>
+  <circle class="st0" cx="55.8" cy="47.2" r="2.6"/>
+</svg>
